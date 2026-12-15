@@ -141,7 +141,9 @@ install its GitHub App on this repo's account, then add an entry to
 - `docker_cache` picks a provider's own Docker layer caching (`blacksmith`,
   `depot`, `flamewill`, `namespace` or `groundbox`; the workflow has matching
   steps), and `docker_cache_url` points `type=gha` at a provider's own cache
-  server. `depot_project` is the Depot project that holds the build cache.
+  server. On this repository's main branch, Heaven uses `heaven-cache run`
+  to authenticate `type=gha` with its cache for the two Docker steps.
+  `depot_project` is the Depot project that holds the build cache.
 - `"docker": false` skips the Docker build jobs for a runner with no Docker
   daemon.
 - The top-level `compliance` object holds each provider's SOC 2 and ISO 27001

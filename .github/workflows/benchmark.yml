@@ -233,7 +233,7 @@ jobs:
     name: docker cold ${{ matrix.label }} (${{ matrix.rep }})
     runs-on: ${{ matrix.label }}
     timeout-minutes: 30
-    # Depot authenticates with an OIDC token from GitHub.
+    # Depot and Heaven authenticate with an OIDC token from GitHub.
     permissions:
       contents: read
       actions: read
@@ -245,6 +245,8 @@ jobs:
       DOCKER_SCOPE: docker-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.slug }}-${{ matrix.rep }}
       DOCKER_CACHE: ${{ matrix.docker_cache || 'gha' }}
       DOCKER_CACHE_URL: ${{ matrix.docker_cache_url }}
+      # Heaven's cache accepts this repository's main branch only.
+      HEAVEN_CACHE: ${{ matrix.provider == 'heaven' && github.repository == 'lockyer-labs/runnersbench' && github.ref == 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
@@ -254,7 +256,7 @@ jobs:
         if: ${{ !matrix.docker_cache }}
         uses: docker/setup-buildx-action@v4
       - name: Expose the Actions cache to Docker
-        if: ${{ !matrix.docker_cache }}
+        if: ${{ !matrix.docker_cache && env.HEAVEN_CACHE != 'true' }}
         uses: crazy-max/ghaction-github-runtime@v4
       - name: Set up Docker builder (Blacksmith)
         if: ${{ matrix.docker_cache == 'blacksmith' }}
@@ -278,7 +280,7 @@ jobs:
         env:
           BENCH_SLUG: ${{ matrix.slug }}
           BENCH_REP: ${{ matrix.rep }}
-        run: python bench/docker.py cold "$DOCKER_SCOPE"
+        run: ${{ env.HEAVEN_CACHE == 'true' && 'heaven-cache run' || '' }} python bench/docker.py cold "$DOCKER_SCOPE"
       - uses: actions/upload-artifact@v7
         with:
           name: docker-cold-${{ matrix.slug }}-${{ matrix.rep }}
@@ -290,7 +292,7 @@ jobs:
     name: docker cached ${{ matrix.label }} (${{ matrix.rep }})
     runs-on: ${{ matrix.label }}
     timeout-minutes: 30
-    # Depot authenticates with an OIDC token from GitHub.
+    # Depot and Heaven authenticate with an OIDC token from GitHub.
     permissions:
       contents: read
       actions: read
@@ -302,6 +304,8 @@ jobs:
       DOCKER_SCOPE: docker-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.slug }}-${{ matrix.rep }}
       DOCKER_CACHE: ${{ matrix.docker_cache || 'gha' }}
       DOCKER_CACHE_URL: ${{ matrix.docker_cache_url }}
+      # Heaven's cache accepts this repository's main branch only.
+      HEAVEN_CACHE: ${{ matrix.provider == 'heaven' && github.repository == 'lockyer-labs/runnersbench' && github.ref == 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
@@ -311,7 +315,7 @@ jobs:
         if: ${{ !matrix.docker_cache }}
         uses: docker/setup-buildx-action@v4
       - name: Expose the Actions cache to Docker
-        if: ${{ !matrix.docker_cache }}
+        if: ${{ !matrix.docker_cache && env.HEAVEN_CACHE != 'true' }}
         uses: crazy-max/ghaction-github-runtime@v4
       - name: Set up Docker builder (Blacksmith)
         if: ${{ matrix.docker_cache == 'blacksmith' }}
@@ -339,7 +343,7 @@ jobs:
         env:
           BENCH_SLUG: ${{ matrix.slug }}
           BENCH_REP: ${{ matrix.rep }}
-        run: python bench/docker.py cached "$DOCKER_SCOPE" "$RUNNER_TEMP/cold/docker-cold.json"
+        run: ${{ env.HEAVEN_CACHE == 'true' && 'heaven-cache run' || '' }} python bench/docker.py cached "$DOCKER_SCOPE" "$RUNNER_TEMP/cold/docker-cold.json"
       - uses: actions/upload-artifact@v7
         with:
           name: docker-${{ matrix.slug }}-${{ matrix.rep }}
