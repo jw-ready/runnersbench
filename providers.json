@@ -396,10 +396,10 @@
       "label": "heaven-4vcpu-ubuntu-2404",
       "docker_cache": "heaven",
       "arch": "x64",
-      "price_per_minute": 0.001333,
-      "billing": {"increment_seconds": 1, "minimum_seconds": 60},
+      "price_per_minute": 0.00054,
+      "billing": {"increment_seconds": 1},
       "enabled": false,
-      "notes": "heaven.dev. Ubuntu 24.04, 4 vCPU, 16 GiB, a fresh VM per job, started ahead of the job in the account's own capacity. Parked: since 16 December no runner picks up jobs for this label, after Heaven moved to runner labels set per connected repository.",
+      "notes": "heaven.dev. Ubuntu 24.04, 4 vCPU, 8 GiB RAM, 50 GiB disk, a fresh VM per job. Billed per second of assigned job time. Paused pending runner setup in #95.",
       "pricing_source": "https://heaven.dev/pricing"
     },
     {
