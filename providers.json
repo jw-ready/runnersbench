@@ -394,6 +394,7 @@
       "provider": "heaven",
       "name": "Heaven",
       "label": "heaven-4vcpu-ubuntu-2404",
+      "docker_cache": "heaven",
       "arch": "x64",
       "price_per_minute": 0.001333,
       "billing": {"increment_seconds": 1, "minimum_seconds": 60},
