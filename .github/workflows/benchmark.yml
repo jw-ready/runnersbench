@@ -253,6 +253,8 @@ jobs:
       - name: Set up Docker Buildx
         if: ${{ !matrix.docker_cache }}
         uses: docker/setup-buildx-action@v4
+        with:
+          driver-opts: ${{ matrix.provider == 'heaven' && 'network=host' || '' }}
       - name: Expose the Actions cache to Docker
         if: ${{ !matrix.docker_cache }}
         uses: crazy-max/ghaction-github-runtime@v4
@@ -310,6 +312,8 @@ jobs:
       - name: Set up Docker Buildx
         if: ${{ !matrix.docker_cache }}
         uses: docker/setup-buildx-action@v4
+        with:
+          driver-opts: ${{ matrix.provider == 'heaven' && 'network=host' || '' }}
       - name: Expose the Actions cache to Docker
         if: ${{ !matrix.docker_cache }}
         uses: crazy-max/ghaction-github-runtime@v4
